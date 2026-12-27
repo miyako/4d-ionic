@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPointStrategy": "packages",
+  "entryPoints": ["packages/*"],
+  "packageOptions": { "entryPoints": ["src/index.ts"], "readme": "none", "excludePrivate": true, "excludeInternal": true },
+  "name": "4D for Ionic and Capacitor",
+  "out": "docs/api/reference",
+  "readme": "README.md",
+  "githubPages": false
+}

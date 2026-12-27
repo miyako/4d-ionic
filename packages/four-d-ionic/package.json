@@ -1,0 +1,30 @@
+{
+  "name": "@miyako/four-d-ionic",
+  "version": "0.1.0",
+  "description": "Headless mobile UI models and convenience exports for 4D apps",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@miyako/four-d": "workspace:^",
+    "@miyako/four-d-offline": "workspace:^",
+    "@miyako/four-d-capacitor": "workspace:^"
+  }
+}

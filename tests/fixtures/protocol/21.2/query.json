@@ -1,0 +1,43 @@
+{
+ "id": "query",
+ "feature": "$filter, $params, $orderby, $skip, $top",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22companyID%20%3D%20%3A1%20and%20ID%20%3E%20%3A2%22&$params=%27%5B1%2C1%5D%27&$orderby=%22ID%20desc%22&$skip=1&$top=2&$attributes=ID%2ClastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 24,
+      "__COUNT": 3,
+      "__FIRST": 1,
+      "__ENTITIES": [
+       {
+        "__KEY": "7",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Perlman",
+        "ID": 7
+       },
+       {
+        "__KEY": "4",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Dijkstra",
+        "ID": 4
+       }
+      ],
+      "__SENT": 2
+     }
+    }
+   }
+  }
+ ]
+}

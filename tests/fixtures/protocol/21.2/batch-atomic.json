@@ -1,0 +1,173 @@
+{
+ "id": "batch-atomic",
+ "feature": "Array update with $atomic",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Companies?$method=update&$atomic=true",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      {
+       "name": "Fixture A"
+      },
+      {
+       "name": "Fixture B"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "5",
+      "__STAMP": 0,
+      "uri": "/rest/Companies[5]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 5,
+      "name": "Fixture B",
+      "__GlobalStamp": 33,
+      "staff": {
+       "__deferred": {
+        "uri": "/rest/Companies[5]/staff?$expand=staff"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Companies?$method=update&$atomic=true",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      {
+       "name": "Fixture C"
+      },
+      {
+       "__KEY": "1",
+       "__STAMP": 9999,
+       "name": "never"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "status": 2,
+       "statusText": "Stamp has changed",
+       "success": false
+      },
+      "__KEY": "1",
+      "__STAMP": 1,
+      "uri": "/rest/Companies[6]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 1,
+      "name": "Acme",
+      "__GlobalStamp": 1,
+      "staff": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]/staff?$expand=staff"
+       }
+      },
+      "city": "Paris",
+      "revenue": 1000000,
+      "__ERROR": [
+       {
+        "message": "指定されたスタンプが、Companiesテーブルのレコード番号0のカレントスタンプと一致しません。",
+        "componentSignature": "dbmg",
+        "errCode": 1263
+       },
+       {
+        "message": "FourDIonicReferenceデータベースのCompaniesテーブルのレコード 0 を保存できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1046
+       },
+       {
+        "message": "データクラス\"Companies\"のエンティティ1番を保存できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1517
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies?$filter=%22name%20%3D%20%3A1%22&$params=%27%5B%22Fixture%40%22%5D%27&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Companies",
+      "__entityModel": "Companies",
+      "__GlobalStamp": 35,
+      "__COUNT": 2,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Companies?$filter=%22name%20%3D%20%3A1%22&$params=%27%5B%22Fixture%40%22%5D%27&$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Companies",
+      "__entityModel": "Companies",
+      "__GlobalStamp": 37,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies?$filter=%22name%20%3D%20%3A1%22&$params=%27%5B%22Fixture%40%22%5D%27&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Companies",
+      "__entityModel": "Companies",
+      "__GlobalStamp": 37,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "entity-missing",
+ "feature": "Missing entity",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(9999)"
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "キー\"9999\"を持つエンティティがデータクラス\"Employees\"内に見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1542
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

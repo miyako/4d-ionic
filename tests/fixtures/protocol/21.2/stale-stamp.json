@@ -1,0 +1,267 @@
+{
+ "id": "stale-stamp",
+ "feature": "Optimistic concurrency",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "lastName": "Stamp",
+      "clientRef": "fixture-stamp"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "15",
+      "__STAMP": 6,
+      "uri": "/rest/Employees[15]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 15,
+      "lastName": "Stamp",
+      "clientRef": "fixture-stamp",
+      "__GlobalStamp": 29,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "null Stamp"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(15)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "15",
+      "__TIMESTAMP": "2026-12-27T00:41:14.389Z",
+      "__STAMP": 6,
+      "ID": 15,
+      "firstName": null,
+      "lastName": "Stamp",
+      "email": null,
+      "salary": null,
+      "birthDate": null,
+      "startTime": null,
+      "active": null,
+      "notes": null,
+      "extra": null,
+      "photo": null,
+      "resume": null,
+      "clientRef": "fixture-stamp",
+      "companyID": null,
+      "managerID": null,
+      "__GlobalStamp": 29,
+      "employer": null,
+      "manager": null,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/payslips?$expand=payslips"
+       }
+      },
+      "employerName": null,
+      "fullName": "null Stamp"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "__KEY": "15",
+      "__STAMP": 6,
+      "firstName": "First"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "15",
+      "__STAMP": 7,
+      "uri": "/rest/Employees[15]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 15,
+      "firstName": "First",
+      "lastName": "Stamp",
+      "clientRef": "fixture-stamp",
+      "__GlobalStamp": 30,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "First Stamp"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "__KEY": "15",
+      "__STAMP": 6,
+      "firstName": "Second"
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "status": 2,
+       "statusText": "Stamp has changed",
+       "success": false
+      },
+      "__KEY": "15",
+      "__STAMP": 7,
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 15,
+      "firstName": "First",
+      "lastName": "Stamp",
+      "clientRef": "fixture-stamp",
+      "__GlobalStamp": 30,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[15]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "First Stamp",
+      "__ERROR": [
+       {
+        "message": "指定されたスタンプが、Employeesテーブルのレコード番号12のカレントスタンプと一致しません。",
+        "componentSignature": "dbmg",
+        "errCode": 1263
+       },
+       {
+        "message": "FourDIonicReferenceデータベースのEmployeesテーブルのレコード 12 を保存できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1046
+       },
+       {
+        "message": "データクラス\"Employees\"のエンティティ15番を保存できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1517
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(15)?$attributes=ID"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "15",
+      "__TIMESTAMP": "2026-12-27T00:41:14.401Z",
+      "__STAMP": 7,
+      "ID": 15
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(15)?$attributes=ID"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "15",
+      "__TIMESTAMP": "2026-12-27T00:41:14.401Z",
+      "__STAMP": 7,
+      "ID": 15
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(15)?$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

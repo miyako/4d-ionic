@@ -1,0 +1,266 @@
+{
+ "id": "entity-set-release",
+ "feature": "POST /rest/$entityset/$release, then recreation",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%205%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/AB31F58D393746E68E2ED44B7C1BD011",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "AB31F58D393746E68E2ED44B7C1BD011"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/AB31F58D393746E68E2ED44B7C1BD011?$skip=0&$top=2"
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "エンティティセット\"AB31F58D393746E68E2ED44B7C1BD011\"が見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1802
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%205%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/5AE2CED787754DD5BDA67610C1A4434E",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/5AE2CED787754DD5BDA67610C1A4434E?$skip=0&$top=2"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "1",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "ID": 1,
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "email": "ada@example.test",
+        "salary": 30000,
+        "birthDate": "10!1!1960",
+        "startTime": 34200000,
+        "active": true,
+        "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t0"
+         ]
+        },
+        "photo": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/photo?$imageformat=best&$version=1&$expand=photo",
+          "image": true
+         }
+        },
+        "resume": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/resume?$binary=true&$version=1&$expand=resume"
+         }
+        },
+        "clientRef": "seed-1",
+        "companyID": 1,
+        "managerID": null,
+        "__GlobalStamp": 4,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": null,
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Ada Lovelace"
+       },
+       {
+        "__KEY": "2",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "ID": 2,
+        "firstName": "Grace",
+        "lastName": "Hopper",
+        "email": "grace@example.test",
+        "salary": 32500,
+        "birthDate": "11!2!1961",
+        "startTime": 34200000,
+        "active": true,
+        "notes": null,
+        "extra": {
+         "level": 1,
+         "tags": [
+          "t1"
+         ]
+        },
+        "photo": null,
+        "resume": null,
+        "clientRef": "seed-2",
+        "companyID": 2,
+        "managerID": null,
+        "__GlobalStamp": 6,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[2]",
+          "__KEY": "2"
+         }
+        },
+        "manager": null,
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[2]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[2]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Globex",
+        "fullName": "Grace Hopper"
+       }
+      ],
+      "__SENT": 2
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "5AE2CED787754DD5BDA67610C1A4434E"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/5AE2CED787754DD5BDA67610C1A4434E"
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "エンティティセット\"5AE2CED787754DD5BDA67610C1A4434E\"が見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1802
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

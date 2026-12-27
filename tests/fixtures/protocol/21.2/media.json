@@ -1,0 +1,236 @@
+{
+ "id": "media",
+ "feature": "$upload and media download",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$upload?$rawPict=true",
+    "contentType": "image/png",
+    "body": {
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAbElEQVR4nBXNQRUAUQhCUaMYhShGeVGIQhSizB+XXA7ODDtouIHBQ4YOM8suWm5h8ZKl+0CskDiBsIioHhx76LiDw0eO3oN/4FVf+J8h0PduzBqZ8x/bxNQPwgaFy192SGgelC0q13/CJaXlA8Z7WAGfV950AAAAAElFTkSuQmCC"
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ID": "E588EBC5E9AB431B862B74AEB70EE6AB"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$upload?$binary=true",
+    "contentType": "application/octet-stream",
+    "body": {
+     "base64": "AP8B"
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ID": "0C21BB7683B74F6A8DF7C3E035D29D32"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "lastName": "Media",
+      "clientRef": "fixture-media",
+      "photo": {
+       "ID": "E588EBC5E9AB431B862B74AEB70EE6AB"
+      },
+      "resume": {
+       "ID": "0C21BB7683B74F6A8DF7C3E035D29D32"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "16",
+      "__STAMP": 9,
+      "uri": "/rest/Employees[16]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 16,
+      "lastName": "Media",
+      "photo": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/photo?$imageformat=best&$version=9&$expand=photo",
+        "mediatype": "image/png",
+        "height": 8,
+        "width": 8,
+        "image": true
+       }
+      },
+      "resume": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/resume?$binary=true&$version=9&$expand=resume"
+       }
+      },
+      "clientRef": "fixture-media",
+      "__GlobalStamp": 40,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "null Media"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees[16]/photo?$imageformat=best&$version=9&$expand=photo"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "image/png",
+    "body": {
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAbElEQVR4nBXNQRUAUQhCUaMYhShGeVGIQhSizB+XXA7ODDtouIHBQ4YOM8suWm5h8ZKl+0CskDiBsIioHhx76LiDw0eO3oN/4FVf+J8h0PduzBqZ8x/bxNQPwgaFy192SGgelC0q13/CJaXlA8Z7WAGfV950AAAAAElFTkSuQmCC"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees[16]/resume?$binary=true&$version=9&$expand=resume"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/octet-stream",
+    "body": {
+     "base64": "AP8B"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees[16]/photo?$imageformat=image%2Fjpeg&$version=9&$expand=photo"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "image/jpeg",
+    "body": {
+     "base64": "/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAACKADAAQAAAABAAAACAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/8AAEQgACAAIAwERAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf/bAEMBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf/dAAQAAf/aAAwDAQACEQMRAD8A8O/ZR/4JU/8AIN/4pv8A55f8un05+4D0569Tziv0Dxi+mD/vX/Cr/Pb9966P3vzfk+kjl/Zt/T0f/CB/wtf9A3/MRL+7/wBPD//Z"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "__KEY": "16",
+      "__STAMP": 9,
+      "photo": null
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "16",
+      "__STAMP": 10,
+      "uri": "/rest/Employees[16]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 16,
+      "lastName": "Media",
+      "resume": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/resume?$binary=true&$version=10&$expand=resume"
+       }
+      },
+      "clientRef": "fixture-media",
+      "__GlobalStamp": 41,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[16]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "null Media"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(16)?$attributes=ID"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "16",
+      "__TIMESTAMP": "2026-12-27T00:41:14.509Z",
+      "__STAMP": 10,
+      "ID": 16
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(16)?$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

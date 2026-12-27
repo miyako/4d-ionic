@@ -1,0 +1,193 @@
+{
+ "id": "entity-set",
+ "feature": "Entity set: create, page, release",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$orderby=%22ID%20asc%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/851E43212D4A4AC2BC788A99FCC3A109",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/851E43212D4A4AC2BC788A99FCC3A109?$skip=0&$top=5&$attributes=lastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "1",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "lastName": "Lovelace"
+       },
+       {
+        "__KEY": "2",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "lastName": "Hopper"
+       },
+       {
+        "__KEY": "3",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "lastName": "Turing"
+       },
+       {
+        "__KEY": "4",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Dijkstra"
+       },
+       {
+        "__KEY": "5",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Liskov"
+       }
+      ],
+      "__SENT": 5
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/851E43212D4A4AC2BC788A99FCC3A109?$skip=5&$top=5&$attributes=lastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 5,
+      "__ENTITIES": [
+       {
+        "__KEY": "6",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Knuth"
+       },
+       {
+        "__KEY": "7",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Perlman"
+       },
+       {
+        "__KEY": "8",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Thompson"
+       },
+       {
+        "__KEY": "9",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Hamilton"
+       },
+       {
+        "__KEY": "10",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Ritchie"
+       }
+      ],
+      "__SENT": 5
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/851E43212D4A4AC2BC788A99FCC3A109?$skip=10&$top=2&$attributes=lastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 10,
+      "__ENTITIES": [
+       {
+        "__KEY": "11",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Lamarr"
+       },
+       {
+        "__KEY": "12",
+        "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+        "__STAMP": 1,
+        "lastName": "Torvalds"
+       }
+      ],
+      "__SENT": 2
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "851E43212D4A4AC2BC788A99FCC3A109"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

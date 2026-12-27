@@ -1,0 +1,117 @@
+{
+ "id": "function-selection",
+ "feature": "Selection function on a query, on a set and as argument",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/totalSalary?$filter=%22ID%20%3C%205%22",
+    "contentType": "application/json",
+    "body": {
+     "json": []
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": 135000
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%205%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/6DCDDEDE1EF242A4B53CCBC24E515510",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/totalSalary/$entityset/6DCDDEDE1EF242A4B53CCBC24E515510",
+    "contentType": "application/json",
+    "body": {
+     "json": []
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": 135000
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/sumSalaries",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      {
+       "__DATASET": "6DCDDEDE1EF242A4B53CCBC24E515510",
+       "__ENTITIES": true
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": 135000
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "6DCDDEDE1EF242A4B53CCBC24E515510"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

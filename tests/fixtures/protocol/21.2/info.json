@@ -1,0 +1,65 @@
+{
+ "id": "info",
+ "feature": "Session information",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/$info"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "cacheSize": 419430400,
+      "usedCache": 2484480,
+      "entitySetCount": 0,
+      "ProgressInfo": [
+       {
+        "UserInfo": "flushProgressIndicator",
+        "SessionCount": 0,
+        "Title": ":901,2",
+        "CanInterrupt": false
+       },
+       {
+        "UserInfo": "",
+        "SessionCount": 0,
+        "Title": "",
+        "CanInterrupt": true
+       },
+       {
+        "UserInfo": "indexProgressIndicator",
+        "SessionCount": 0,
+        "Title": "",
+        "CanInterrupt": true
+       }
+      ],
+      "HTTPConnections": [],
+      "privileges": [
+       {
+        "privilege": "write"
+       },
+       {
+        "privilege": "payroll"
+       },
+       {
+        "privilege": "execute"
+       },
+       {
+        "privilege": "read"
+       },
+       {
+        "privilege": "refAdmin"
+       },
+       {
+        "privilege": "connect"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

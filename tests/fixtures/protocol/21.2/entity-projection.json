@@ -1,0 +1,27 @@
+{
+ "id": "entity-projection",
+ "feature": "Attribute projection",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(4)?$attributes=lastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "4",
+      "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+      "__STAMP": 1,
+      "lastName": "Dijkstra"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "validation",
+ "feature": "validateSave event",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "lastName": "No",
+      "clientRef": "fixture-valid",
+      "salary": -1
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "errors": [
+        {
+         "errCode": 4001,
+         "componentSignature": "DBEV",
+         "message": "Salary cannot be negative",
+         "extraDescription": {
+          "field": "salary"
+         },
+         "seriousError": false
+        }
+       ],
+       "status": 7,
+       "statusText": "Mild Validation Error",
+       "success": false
+      },
+      "__KEY": "16",
+      "__STAMP": 0,
+      "uri": "/rest/Employees[16]",
+      "__ERROR": [
+       {
+        "message": "Salary cannot be negative",
+        "componentSignature": "DBEV",
+        "errCode": 4001,
+        "extraDescription": {
+         "field": "salary"
+        },
+        "seriousError": false
+       },
+       {
+        "message": "データクラス\"Employees\"の新しいエンティティを保存できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1534
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

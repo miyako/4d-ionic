@@ -1,0 +1,680 @@
+{
+ "__BASEID": "B0001000000000000000000000000000",
+ "__NAME": "FourDIonicReference",
+ "properties": {
+  "supportJSONEntityKey": true
+ },
+ "singletons": [
+  {
+   "name": "MobileCompanion",
+   "exposed": true,
+   "methods": [
+    {
+     "name": "runAction",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "purgeChanges",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "actions",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "registerDevice",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "info",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "changes",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "unregisterDevice",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    }
+   ]
+  },
+  {
+   "name": "Billing",
+   "exposed": true,
+   "methods": [
+    {
+     "name": "issueInvoice",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    }
+   ]
+  }
+ ],
+ "methods": [
+  {
+   "name": "authentify",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  },
+  {
+   "name": "echo",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  },
+  {
+   "name": "failOnPurpose",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  },
+  {
+   "name": "getDashboardStatistics",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  },
+  {
+   "name": "logout",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  },
+  {
+   "name": "ping",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": true,
+   "exposed": true
+  },
+  {
+   "name": "whoami",
+   "applyTo": "dataStore",
+   "scope": "public",
+   "from": "remoteServer",
+   "allowedOnHTTPGET": false,
+   "exposed": true
+  }
+ ],
+ "dataClasses": [
+  {
+   "name": "Companies",
+   "className": "Companies",
+   "collectionName": "CompaniesSelection",
+   "exposed": true,
+   "exposedByDefinition": true,
+   "tableNumber": 1,
+   "scope": "public",
+   "dataURI": "/rest/Companies",
+   "attributes": [
+    {
+     "name": "ID",
+     "kind": "storage",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "not_null": true,
+     "autosequence": true,
+     "type": "long",
+     "identifying": true
+    },
+    {
+     "name": "name",
+     "kind": "storage",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "string"
+    },
+    {
+     "name": "city",
+     "kind": "storage",
+     "fieldPos": 3,
+     "scope": "public",
+     "exposed": true,
+     "type": "string"
+    },
+    {
+     "name": "revenue",
+     "kind": "storage",
+     "fieldPos": 4,
+     "scope": "public",
+     "exposed": true,
+     "type": "number"
+    },
+    {
+     "name": "__GlobalStamp",
+     "kind": "storage",
+     "fieldPos": 5,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long64"
+    },
+    {
+     "name": "staff",
+     "kind": "relatedEntities",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "type": "EmployeesSelection",
+     "inverseName": "employer",
+     "reversePath": true,
+     "path": "employer"
+    }
+   ],
+   "methods": [
+    {
+     "name": "countByCity",
+     "applyTo": "dataClass",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    }
+   ],
+   "key": [
+    {
+     "name": "ID"
+    }
+   ]
+  },
+  {
+   "name": "Employees",
+   "className": "Employees",
+   "collectionName": "EmployeesSelection",
+   "exposed": true,
+   "exposedByDefinition": true,
+   "tableNumber": 2,
+   "scope": "public",
+   "dataURI": "/rest/Employees",
+   "attributes": [
+    {
+     "name": "ID",
+     "kind": "storage",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "not_null": true,
+     "autosequence": true,
+     "type": "long",
+     "identifying": true
+    },
+    {
+     "name": "firstName",
+     "kind": "storage",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "type": "string"
+    },
+    {
+     "name": "lastName",
+     "kind": "storage",
+     "fieldPos": 3,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "string"
+    },
+    {
+     "name": "email",
+     "kind": "storage",
+     "fieldPos": 4,
+     "scope": "public",
+     "exposed": true,
+     "type": "string"
+    },
+    {
+     "name": "salary",
+     "kind": "storage",
+     "fieldPos": 5,
+     "scope": "public",
+     "exposed": true,
+     "type": "number"
+    },
+    {
+     "name": "birthDate",
+     "kind": "storage",
+     "fieldPos": 6,
+     "scope": "public",
+     "exposed": true,
+     "type": "date",
+     "simpleDate": true
+    },
+    {
+     "name": "startTime",
+     "kind": "storage",
+     "fieldPos": 7,
+     "scope": "public",
+     "exposed": true,
+     "type": "duration"
+    },
+    {
+     "name": "active",
+     "kind": "storage",
+     "fieldPos": 8,
+     "scope": "public",
+     "exposed": true,
+     "type": "bool"
+    },
+    {
+     "name": "notes",
+     "kind": "storage",
+     "fieldPos": 9,
+     "scope": "public",
+     "exposed": true,
+     "textAsBlob": true,
+     "type": "string"
+    },
+    {
+     "name": "extra",
+     "kind": "storage",
+     "fieldPos": 10,
+     "scope": "public",
+     "exposed": true,
+     "type": "object",
+     "classId": ""
+    },
+    {
+     "name": "photo",
+     "kind": "storage",
+     "fieldPos": 11,
+     "scope": "public",
+     "exposed": true,
+     "type": "image"
+    },
+    {
+     "name": "resume",
+     "kind": "storage",
+     "fieldPos": 12,
+     "scope": "public",
+     "exposed": true,
+     "type": "blob"
+    },
+    {
+     "name": "clientRef",
+     "kind": "storage",
+     "fieldPos": 13,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "type": "string"
+    },
+    {
+     "name": "companyID",
+     "kind": "storage",
+     "fieldPos": 14,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long"
+    },
+    {
+     "name": "managerID",
+     "kind": "storage",
+     "fieldPos": 15,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long"
+    },
+    {
+     "name": "__GlobalStamp",
+     "kind": "storage",
+     "fieldPos": 16,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long64"
+    },
+    {
+     "name": "employer",
+     "kind": "relatedEntity",
+     "fieldPos": 14,
+     "scope": "public",
+     "exposed": true,
+     "type": "Companies",
+     "foreignKey": "companyID",
+     "inverseName": "staff",
+     "path": "Companies"
+    },
+    {
+     "name": "manager",
+     "kind": "relatedEntity",
+     "fieldPos": 15,
+     "scope": "public",
+     "exposed": true,
+     "type": "Employees",
+     "foreignKey": "managerID",
+     "inverseName": "directReports",
+     "path": "Employees"
+    },
+    {
+     "name": "directReports",
+     "kind": "relatedEntities",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "type": "EmployeesSelection",
+     "inverseName": "manager",
+     "reversePath": true,
+     "path": "manager"
+    },
+    {
+     "name": "payslips",
+     "kind": "relatedEntities",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "type": "PayslipsSelection",
+     "inverseName": "employee",
+     "reversePath": true,
+     "path": "employee"
+    },
+    {
+     "name": "employerName",
+     "kind": "alias",
+     "scope": "public",
+     "exposed": true,
+     "type": "string",
+     "path": "employer.name",
+     "readOnly": true
+    },
+    {
+     "name": "fullName",
+     "kind": "calculated",
+     "scope": "public",
+     "exposed": true,
+     "type": "string",
+     "readOnly": true
+    }
+   ],
+   "events": [
+    {
+     "kind": "validateSave",
+     "userDefined": true
+    },
+    {
+     "kind": "restrict",
+     "userDefined": true
+    }
+   ],
+   "methods": [
+    {
+     "name": "totalSalary",
+     "applyTo": "entityCollection",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "greet",
+     "applyTo": "entity",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "describe",
+     "applyTo": "dataClass",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "findByRef",
+     "applyTo": "dataClass",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "getByCompany",
+     "applyTo": "dataClass",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    },
+    {
+     "name": "sumSalaries",
+     "applyTo": "dataClass",
+     "scope": "public",
+     "from": "remoteServer",
+     "allowedOnHTTPGET": false,
+     "exposed": true
+    }
+   ],
+   "key": [
+    {
+     "name": "ID"
+    }
+   ]
+  },
+  {
+   "name": "商品",
+   "className": "商品",
+   "collectionName": "商品Selection",
+   "exposed": true,
+   "exposedByDefinition": true,
+   "tableNumber": 3,
+   "scope": "public",
+   "dataURI": "/rest/商品",
+   "attributes": [
+    {
+     "name": "コード",
+     "kind": "storage",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "not_null": true,
+     "type": "string",
+     "identifying": true
+    },
+    {
+     "name": "名称",
+     "kind": "storage",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "type": "string"
+    },
+    {
+     "name": "価格",
+     "kind": "storage",
+     "fieldPos": 3,
+     "scope": "public",
+     "exposed": true,
+     "type": "number"
+    },
+    {
+     "name": "__GlobalStamp",
+     "kind": "storage",
+     "fieldPos": 4,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long64"
+    }
+   ],
+   "key": [
+    {
+     "name": "コード"
+    }
+   ]
+  },
+  {
+   "name": "Payslips",
+   "className": "Payslips",
+   "collectionName": "PayslipsSelection",
+   "exposed": true,
+   "exposedByDefinition": true,
+   "tableNumber": 4,
+   "scope": "public",
+   "dataURI": "/rest/Payslips",
+   "attributes": [
+    {
+     "name": "ID",
+     "kind": "storage",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "not_null": true,
+     "autosequence": true,
+     "type": "long",
+     "identifying": true
+    },
+    {
+     "name": "employeeID",
+     "kind": "storage",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long"
+    },
+    {
+     "name": "period",
+     "kind": "storage",
+     "fieldPos": 3,
+     "scope": "public",
+     "exposed": true,
+     "type": "string"
+    },
+    {
+     "name": "amount",
+     "kind": "storage",
+     "fieldPos": 4,
+     "scope": "public",
+     "exposed": true,
+     "type": "number"
+    },
+    {
+     "name": "__GlobalStamp",
+     "kind": "storage",
+     "fieldPos": 5,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long64"
+    },
+    {
+     "name": "employee",
+     "kind": "relatedEntity",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "type": "Employees",
+     "foreignKey": "employeeID",
+     "inverseName": "payslips",
+     "path": "Employees"
+    }
+   ],
+   "key": [
+    {
+     "name": "ID"
+    }
+   ]
+  },
+  {
+   "name": "__DeletedRecords",
+   "className": "__DeletedRecords",
+   "collectionName": "__DeletedRecordsSelection",
+   "exposed": true,
+   "exposedByDefinition": true,
+   "tableNumber": 11,
+   "scope": "public",
+   "dataURI": "/rest/__DeletedRecords",
+   "attributes": [
+    {
+     "name": "ID",
+     "kind": "storage",
+     "fieldPos": 1,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "unique": true,
+     "not_null": true,
+     "autosequence": true,
+     "type": "long64",
+     "identifying": true
+    },
+    {
+     "name": "__Stamp",
+     "kind": "storage",
+     "fieldPos": 2,
+     "scope": "public",
+     "exposed": true,
+     "indexed": true,
+     "type": "long64"
+    },
+    {
+     "name": "__TableName",
+     "kind": "storage",
+     "fieldPos": 3,
+     "scope": "public",
+     "exposed": true,
+     "textAsBlob": true,
+     "type": "string"
+    },
+    {
+     "name": "__TableNumber",
+     "kind": "storage",
+     "fieldPos": 4,
+     "scope": "public",
+     "exposed": true,
+     "type": "long"
+    },
+    {
+     "name": "__PrimaryKey",
+     "kind": "storage",
+     "fieldPos": 5,
+     "scope": "public",
+     "exposed": true,
+     "textAsBlob": true,
+     "type": "string"
+    }
+   ],
+   "key": [
+    {
+     "name": "ID"
+    }
+   ]
+  }
+ ]
+}

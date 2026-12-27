@@ -1,0 +1,42 @@
+{
+  "name": "@miyako/four-d-angular",
+  "version": "0.1.0",
+  "description": "Angular providers, guards and signals for @miyako/four-d",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "typecheck": "ngc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@miyako/four-d": "workspace:^",
+    "tslib": "^2.8.0"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0"
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.4",
+    "@angular/common": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "rxjs": "^7.8.0",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4"
+  }
+}

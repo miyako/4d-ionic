@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FourDIonicReference" uuid="B0001000000000000000000000000000" collation_locale="en-gb">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Companies" uuid="A0001000000000000000000000000000" id="1" prevent_journaling="true">
+		<field name="ID" uuid="F0001000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="name" uuid="F0001000200000000000000000000000" type="10" limiting_length="255" id="2"/>
+		<field name="city" uuid="F0001000300000000000000000000000" type="10" limiting_length="255" id="3"/>
+		<field name="revenue" uuid="F0001000400000000000000000000000" type="6" id="4"/>
+		<field name="__GlobalStamp" uuid="F0001000500000000000000000000000" type="5" id="5">
+			<field_extra visible="false"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0001000100000000000000000000000"/>
+		<table_extra trigger_insert="true" trigger_delete="true" trigger_update="true"/>
+	</table>
+	<table name="Employees" uuid="A0002000000000000000000000000000" id="2" prevent_journaling="true">
+		<field name="ID" uuid="F0002000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="firstName" uuid="F0002000200000000000000000000000" type="10" limiting_length="80" id="2"/>
+		<field name="lastName" uuid="F0002000300000000000000000000000" type="10" limiting_length="80" id="3"/>
+		<field name="email" uuid="F0002000400000000000000000000000" type="10" limiting_length="255" id="4"/>
+		<field name="salary" uuid="F0002000500000000000000000000000" type="6" id="5"/>
+		<field name="birthDate" uuid="F0002000600000000000000000000000" type="8" id="6"/>
+		<field name="startTime" uuid="F0002000700000000000000000000000" type="9" id="7"/>
+		<field name="active" uuid="F0002000800000000000000000000000" type="1" id="8"/>
+		<field name="notes" uuid="F0002000900000000000000000000000" type="14" id="9"/>
+		<field name="extra" uuid="F0002001000000000000000000000000" type="21" id="10"/>
+		<field name="photo" uuid="F0002001100000000000000000000000" type="12" id="11"/>
+		<field name="resume" uuid="F0002001200000000000000000000000" type="18" id="12"/>
+		<field name="clientRef" uuid="F0002001300000000000000000000000" type="10" limiting_length="64" unique="true" id="13"/>
+		<field name="companyID" uuid="F0002001400000000000000000000000" type="4" id="14"/>
+		<field name="managerID" uuid="F0002001500000000000000000000000" type="4" id="15"/>
+		<field name="__GlobalStamp" uuid="F0002001600000000000000000000000" type="5" id="16">
+			<field_extra visible="false"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0002000100000000000000000000000"/>
+		<table_extra trigger_insert="true" trigger_delete="true" trigger_update="true"/>
+	</table>
+	<table name="商品" uuid="A0003000000000000000000000000000" id="3" prevent_journaling="true">
+		<field name="コード" uuid="F0003000100000000000000000000000" type="10" limiting_length="40" unique="true" not_null="true" id="1"/>
+		<field name="名称" uuid="F0003000200000000000000000000000" type="10" limiting_length="255" id="2"/>
+		<field name="価格" uuid="F0003000300000000000000000000000" type="6" id="3"/>
+		<field name="__GlobalStamp" uuid="F0003000400000000000000000000000" type="5" id="4">
+			<field_extra visible="false"/>
+		</field>
+		<primary_key field_name="コード" field_uuid="F0003000100000000000000000000000"/>
+		<table_extra trigger_insert="true" trigger_delete="true" trigger_update="true"/>
+	</table>
+	<table name="Payslips" uuid="A0004000000000000000000000000000" id="4" prevent_journaling="true">
+		<field name="ID" uuid="F0004000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="employeeID" uuid="F0004000200000000000000000000000" type="4" id="2"/>
+		<field name="period" uuid="F0004000300000000000000000000000" type="10" limiting_length="7" id="3"/>
+		<field name="amount" uuid="F0004000400000000000000000000000" type="6" id="4"/>
+		<field name="__GlobalStamp" uuid="F0004000500000000000000000000000" type="5" id="5">
+			<field_extra visible="false"/>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0004000100000000000000000000000"/>
+		<table_extra trigger_insert="true" trigger_delete="true" trigger_update="true"/>
+	</table>
+	<table name="MobileUsers" uuid="A0005000000000000000000000000000" id="5" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0005000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="login" uuid="F0005000200000000000000000000000" type="10" limiting_length="80" unique="true" id="2"/>
+		<field name="email" uuid="F0005000300000000000000000000000" type="10" limiting_length="255" id="3"/>
+		<field name="passwordHash" uuid="F0005000400000000000000000000000" type="10" limiting_length="255" id="4"/>
+		<field name="displayName" uuid="F0005000500000000000000000000000" type="10" limiting_length="255" id="5"/>
+		<field name="roleName" uuid="F0005000600000000000000000000000" type="10" limiting_length="40" id="6"/>
+		<field name="companyID" uuid="F0005000700000000000000000000000" type="4" id="7"/>
+		<field name="verified" uuid="F0005000800000000000000000000000" type="1" id="8"/>
+		<field name="failedCount" uuid="F0005000900000000000000000000000" type="4" id="9"/>
+		<field name="lockedUntil" uuid="F0005001000000000000000000000000" type="6" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0005000100000000000000000000000"/>
+	</table>
+	<table name="MobileDevices" uuid="A0006000000000000000000000000000" id="6" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0006000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="deviceId" uuid="F0006000200000000000000000000000" type="10" limiting_length="80" unique="true" id="2"/>
+		<field name="userID" uuid="F0006000300000000000000000000000" type="4" id="3"/>
+		<field name="platform" uuid="F0006000400000000000000000000000" type="10" limiting_length="20" id="4"/>
+		<field name="pushToken" uuid="F0006000500000000000000000000000" type="14" id="5"/>
+		<field name="appId" uuid="F0006000600000000000000000000000" type="10" limiting_length="80" id="6"/>
+		<field name="updatedAt" uuid="F0006000700000000000000000000000" type="10" limiting_length="40" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0006000100000000000000000000000"/>
+	</table>
+	<table name="MobileChanges" uuid="A0007000000000000000000000000000" id="7" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0007000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="dataClassName" uuid="F0007000200000000000000000000000" type="10" limiting_length="80" id="2"/>
+		<field name="recordKey" uuid="F0007000300000000000000000000000" type="10" limiting_length="255" id="3"/>
+		<field name="operation" uuid="F0007000400000000000000000000000" type="10" limiting_length="10" id="4"/>
+		<field name="scopeKey" uuid="F0007000500000000000000000000000" type="10" limiting_length="80" id="5"/>
+		<field name="loggedAt" uuid="F0007000600000000000000000000000" type="6" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0007000100000000000000000000000"/>
+	</table>
+	<table name="MobileActionLog" uuid="A0008000000000000000000000000000" id="8" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0008000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="actionKey" uuid="F0008000200000000000000000000000" type="10" limiting_length="200" unique="true" id="2"/>
+		<field name="actionName" uuid="F0008000300000000000000000000000" type="10" limiting_length="80" id="3"/>
+		<field name="outcome" uuid="F0008000400000000000000000000000" type="21" id="4"/>
+		<field name="loggedAt" uuid="F0008000500000000000000000000000" type="10" limiting_length="40" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0008000100000000000000000000000"/>
+	</table>
+	<table name="MobileAudit" uuid="A0009000000000000000000000000000" id="9" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0009000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="loggedAt" uuid="F0009000200000000000000000000000" type="10" limiting_length="40" id="2"/>
+		<field name="userLogin" uuid="F0009000300000000000000000000000" type="10" limiting_length="80" id="3"/>
+		<field name="eventName" uuid="F0009000400000000000000000000000" type="10" limiting_length="60" id="4"/>
+		<field name="success" uuid="F0009000500000000000000000000000" type="1" id="5"/>
+		<field name="detail" uuid="F0009000600000000000000000000000" type="10" limiting_length="255" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0009000100000000000000000000000"/>
+	</table>
+	<table name="MobileMeta" uuid="A0010000000000000000000000000000" id="10" hide_in_REST="true" prevent_journaling="true">
+		<field name="ID" uuid="F0010000100000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="metaName" uuid="F0010000200000000000000000000000" type="10" limiting_length="80" unique="true" id="2"/>
+		<field name="metaValue" uuid="F0010000300000000000000000000000" type="10" limiting_length="255" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0010000100000000000000000000000"/>
+	</table>
+	<table name="__DeletedRecords" uuid="A0011000000000000000000000000000" id="11" prevent_journaling="true">
+		<field name="ID" uuid="F0011000100000000000000000000000" type="5" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="__Stamp" uuid="F0011000200000000000000000000000" type="5" id="2"/>
+		<field name="__TableName" uuid="F0011000300000000000000000000000" type="14" id="3"/>
+		<field name="__TableNumber" uuid="F0011000400000000000000000000000" type="4" id="4"/>
+		<field name="__PrimaryKey" uuid="F0011000500000000000000000000000" type="14" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0011000100000000000000000000000"/>
+	</table>
+	<relation uuid="D0001000000000000000000000000000" name_Nto1="employer" name_1toN="staff" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0002001400000000000000000000000" name="companyID">
+				<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0001000100000000000000000000000" name="ID">
+				<table_ref uuid="A0001000000000000000000000000000" name="Companies"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0002000000000000000000000000000" name_Nto1="manager" name_1toN="directReports" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0002001500000000000000000000000" name="managerID">
+				<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0002000100000000000000000000000" name="ID">
+				<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0003000000000000000000000000000" name_Nto1="employee" name_1toN="payslips" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0004000200000000000000000000000" name="employeeID">
+				<table_ref uuid="A0004000000000000000000000000000" name="Payslips"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0002000100000000000000000000000" name="ID">
+				<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0001000100000000000000000000000" type="7">
+		<field_ref uuid="F0001000100000000000000000000000" name="ID">
+			<table_ref uuid="A0001000000000000000000000000000" name="Companies"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0001000200000000000000000000000" type="7">
+		<field_ref uuid="F0001000200000000000000000000000" name="name">
+			<table_ref uuid="A0001000000000000000000000000000" name="Companies"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0001000500000000000000000000000" type="7">
+		<field_ref uuid="F0001000500000000000000000000000" name="__GlobalStamp">
+			<table_ref uuid="A0001000000000000000000000000000" name="Companies"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0002000100000000000000000000000" type="7">
+		<field_ref uuid="F0002000100000000000000000000000" name="ID">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0002000300000000000000000000000" type="7">
+		<field_ref uuid="F0002000300000000000000000000000" name="lastName">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0002001300000000000000000000000" type="7">
+		<field_ref uuid="F0002001300000000000000000000000" name="clientRef">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0002001400000000000000000000000" type="3">
+		<field_ref uuid="F0002001400000000000000000000000" name="companyID">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0002001500000000000000000000000" type="3">
+		<field_ref uuid="F0002001500000000000000000000000" name="managerID">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0002001600000000000000000000000" type="7">
+		<field_ref uuid="F0002001600000000000000000000000" name="__GlobalStamp">
+			<table_ref uuid="A0002000000000000000000000000000" name="Employees"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0003000100000000000000000000000" type="7">
+		<field_ref uuid="F0003000100000000000000000000000" name="コード">
+			<table_ref uuid="A0003000000000000000000000000000" name="商品"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0003000400000000000000000000000" type="7">
+		<field_ref uuid="F0003000400000000000000000000000" name="__GlobalStamp">
+			<table_ref uuid="A0003000000000000000000000000000" name="商品"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0004000100000000000000000000000" type="7">
+		<field_ref uuid="F0004000100000000000000000000000" name="ID">
+			<table_ref uuid="A0004000000000000000000000000000" name="Payslips"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0004000200000000000000000000000" type="3">
+		<field_ref uuid="F0004000200000000000000000000000" name="employeeID">
+			<table_ref uuid="A0004000000000000000000000000000" name="Payslips"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0004000500000000000000000000000" type="7">
+		<field_ref uuid="F0004000500000000000000000000000" name="__GlobalStamp">
+			<table_ref uuid="A0004000000000000000000000000000" name="Payslips"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0005000100000000000000000000000" type="7">
+		<field_ref uuid="F0005000100000000000000000000000" name="ID">
+			<table_ref uuid="A0005000000000000000000000000000" name="MobileUsers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0005000200000000000000000000000" type="7">
+		<field_ref uuid="F0005000200000000000000000000000" name="login">
+			<table_ref uuid="A0005000000000000000000000000000" name="MobileUsers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0005000300000000000000000000000" type="7">
+		<field_ref uuid="F0005000300000000000000000000000" name="email">
+			<table_ref uuid="A0005000000000000000000000000000" name="MobileUsers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0006000100000000000000000000000" type="7">
+		<field_ref uuid="F0006000100000000000000000000000" name="ID">
+			<table_ref uuid="A0006000000000000000000000000000" name="MobileDevices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0006000200000000000000000000000" type="7">
+		<field_ref uuid="F0006000200000000000000000000000" name="deviceId">
+			<table_ref uuid="A0006000000000000000000000000000" name="MobileDevices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0006000300000000000000000000000" type="3">
+		<field_ref uuid="F0006000300000000000000000000000" name="userID">
+			<table_ref uuid="A0006000000000000000000000000000" name="MobileDevices"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0007000100000000000000000000000" type="7">
+		<field_ref uuid="F0007000100000000000000000000000" name="ID">
+			<table_ref uuid="A0007000000000000000000000000000" name="MobileChanges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0007000200000000000000000000000" type="3">
+		<field_ref uuid="F0007000200000000000000000000000" name="dataClassName">
+			<table_ref uuid="A0007000000000000000000000000000" name="MobileChanges"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0008000100000000000000000000000" type="7">
+		<field_ref uuid="F0008000100000000000000000000000" name="ID">
+			<table_ref uuid="A0008000000000000000000000000000" name="MobileActionLog"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0008000200000000000000000000000" type="7">
+		<field_ref uuid="F0008000200000000000000000000000" name="actionKey">
+			<table_ref uuid="A0008000000000000000000000000000" name="MobileActionLog"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0009000100000000000000000000000" type="7">
+		<field_ref uuid="F0009000100000000000000000000000" name="ID">
+			<table_ref uuid="A0009000000000000000000000000000" name="MobileAudit"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0010000100000000000000000000000" type="7">
+		<field_ref uuid="F0010000100000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="MobileMeta"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0010000200000000000000000000000" type="7">
+		<field_ref uuid="F0010000200000000000000000000000" name="metaName">
+			<table_ref uuid="A0010000000000000000000000000000" name="MobileMeta"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0011000100000000000000000000000" type="7">
+		<field_ref uuid="F0011000100000000000000000000000" name="ID">
+			<table_ref uuid="A0011000000000000000000000000000" name="__DeletedRecords"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0011000200000000000000000000000" type="7">
+		<field_ref uuid="F0011000200000000000000000000000" name="__Stamp">
+			<table_ref uuid="A0011000000000000000000000000000" name="__DeletedRecords"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

@@ -1,0 +1,32 @@
+{
+ "id": "function-error",
+ "feature": "Error thrown by a function",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$catalog/failOnPurpose",
+    "contentType": "application/json",
+    "body": {
+     "json": []
+    }
+   },
+   "response": {
+    "status": 500,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "Deliberate failure",
+        "componentSignature": "REFS",
+        "errCode": 9001
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

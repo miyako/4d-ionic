@@ -1,0 +1,11 @@
+export { createOfflineClient, OfflineClient } from './client';
+export type { OfflineOptions, Resolution } from './client';
+export { OfflineDataClass } from './dataclass';
+export type { LocalQuery } from './dataclass';
+export { browserConnectivity, ManualConnectivity } from './connectivity';
+export { MemoryBlobStore, MemoryStore } from './store';
+export type { BlobStore, Store, StoreMutation } from './store';
+export { SqliteStore, STORE_SCHEMA_VERSION } from './sqlite';
+export type { SqlDriver, SqlStatement } from './sqlite';
+export { isTemporary, threeWay } from './values';
+export * from './types';

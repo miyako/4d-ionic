@@ -1,0 +1,325 @@
+{
+ "id": "function-dataclass",
+ "feature": "Dataclass function: selection, entity, null",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/getByCompany",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      1
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "1",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "ID": 1,
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "email": "ada@example.test",
+        "salary": 30000,
+        "birthDate": "10!1!1960",
+        "startTime": 34200000,
+        "active": true,
+        "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t0"
+         ]
+        },
+        "photo": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/photo?$imageformat=best&$version=1&$expand=photo",
+          "image": true
+         }
+        },
+        "resume": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/resume?$binary=true&$version=1&$expand=resume"
+         }
+        },
+        "clientRef": "seed-1",
+        "companyID": 1,
+        "managerID": null,
+        "__GlobalStamp": 4,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": null,
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Ada Lovelace"
+       },
+       {
+        "__KEY": "4",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "ID": 4,
+        "firstName": "Edsger",
+        "lastName": "Dijkstra",
+        "email": "edsger@example.test",
+        "salary": 37500,
+        "birthDate": "13!4!1963",
+        "startTime": 34200000,
+        "active": false,
+        "notes": null,
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t1"
+         ]
+        },
+        "photo": null,
+        "resume": null,
+        "clientRef": "seed-4",
+        "companyID": 1,
+        "managerID": 1,
+        "__GlobalStamp": 10,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]",
+          "__KEY": "1"
+         }
+        },
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[4]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[4]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Edsger Dijkstra"
+       },
+       {
+        "__KEY": "7",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "ID": 7,
+        "firstName": "Radia",
+        "lastName": "Perlman",
+        "email": "radia@example.test",
+        "salary": 45000,
+        "birthDate": "16!7!1966",
+        "startTime": 34200000,
+        "active": true,
+        "notes": null,
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t0"
+         ]
+        },
+        "photo": null,
+        "resume": null,
+        "clientRef": "seed-7",
+        "companyID": 1,
+        "managerID": 1,
+        "__GlobalStamp": 13,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]",
+          "__KEY": "1"
+         }
+        },
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[7]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[7]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Radia Perlman"
+       },
+       {
+        "__KEY": "10",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "ID": 10,
+        "firstName": "Dennis",
+        "lastName": "Ritchie",
+        "email": "dennis@example.test",
+        "salary": 52500,
+        "birthDate": "10!1!1969",
+        "startTime": 34200000,
+        "active": true,
+        "notes": null,
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t1"
+         ]
+        },
+        "photo": null,
+        "resume": null,
+        "clientRef": "seed-10",
+        "companyID": 1,
+        "managerID": 1,
+        "__GlobalStamp": 16,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]",
+          "__KEY": "1"
+         }
+        },
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[10]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[10]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Dennis Ritchie"
+       }
+      ],
+      "__SENT": 4
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/findByRef",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "seed-2"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "2",
+      "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+      "__STAMP": 1,
+      "ID": 2,
+      "firstName": "Grace",
+      "lastName": "Hopper",
+      "email": "grace@example.test",
+      "salary": 32500,
+      "birthDate": "11!2!1961",
+      "startTime": 34200000,
+      "active": true,
+      "notes": null,
+      "extra": {
+       "level": 1,
+       "tags": [
+        "t1"
+       ]
+      },
+      "photo": null,
+      "resume": null,
+      "clientRef": "seed-2",
+      "companyID": 2,
+      "managerID": null,
+      "__GlobalStamp": 6,
+      "employer": {
+       "__deferred": {
+        "uri": "/rest/Companies[2]",
+        "__KEY": "2"
+       }
+      },
+      "manager": null,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[2]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[2]/payslips?$expand=payslips"
+       }
+      },
+      "employerName": "Globex",
+      "fullName": "Grace Hopper"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/findByRef",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "none"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": null
+     }
+    }
+   }
+  }
+ ]
+}

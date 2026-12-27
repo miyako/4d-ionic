@@ -1,0 +1,177 @@
+{
+ "id": "function-entity",
+ "feature": "Entity function and entity argument",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(1)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "1",
+      "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+      "__STAMP": 1,
+      "ID": 1,
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.test",
+      "salary": 30000,
+      "birthDate": "10!1!1960",
+      "startTime": 34200000,
+      "active": true,
+      "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+      "extra": {
+       "level": 0,
+       "tags": [
+        "t0"
+       ]
+      },
+      "photo": {
+       "__deferred": {
+        "uri": "/rest/Employees[1]/photo?$imageformat=best&$version=1&$expand=photo",
+        "image": true
+       }
+      },
+      "resume": {
+       "__deferred": {
+        "uri": "/rest/Employees[1]/resume?$binary=true&$version=1&$expand=resume"
+       }
+      },
+      "clientRef": "seed-1",
+      "companyID": 1,
+      "managerID": null,
+      "__GlobalStamp": 4,
+      "employer": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]",
+        "__KEY": "1"
+       }
+      },
+      "manager": null,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[1]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[1]/payslips?$expand=payslips"
+       }
+      },
+      "employerName": "Acme",
+      "fullName": "Ada Lovelace"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(1)/greet",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "Hi"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__THIS": {
+       "__entityModel": "Employees",
+       "__DATACLASS": "Employees",
+       "__KEY": "1",
+       "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+       "__STAMP": 1,
+       "ID": 1,
+       "firstName": "Ada",
+       "lastName": "Lovelace",
+       "email": "ada@example.test",
+       "salary": 30000,
+       "birthDate": "10!1!1960",
+       "startTime": 34200000,
+       "active": true,
+       "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+       "extra": {
+        "level": 0,
+        "tags": [
+         "t0"
+        ]
+       },
+       "photo": {
+        "__deferred": {
+         "uri": "/rest/Employees[1]/photo?$imageformat=best&$version=1&$expand=photo",
+         "image": true
+        }
+       },
+       "resume": {
+        "__deferred": {
+         "uri": "/rest/Employees[1]/resume?$binary=true&$version=1&$expand=resume"
+        }
+       },
+       "clientRef": "seed-1",
+       "companyID": 1,
+       "managerID": null,
+       "__GlobalStamp": 4,
+       "employer": {
+        "__deferred": {
+         "uri": "/rest/Companies[1]",
+         "__KEY": "1"
+        }
+       },
+       "manager": null,
+       "directReports": {
+        "__deferred": {
+         "uri": "/rest/Employees[1]/directReports?$expand=directReports"
+        }
+       },
+       "payslips": {
+        "__deferred": {
+         "uri": "/rest/Employees[1]/payslips?$expand=payslips"
+        }
+       },
+       "employerName": "Acme",
+       "fullName": "Ada Lovelace"
+      },
+      "result": "Hi, Ada Lovelace"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/describe",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      {
+       "__DATACLASS": "Employees",
+       "__ENTITY": true,
+       "__KEY": "1"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": "Lovelace"
+     }
+    }
+   }
+  }
+ ]
+}

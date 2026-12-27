@@ -1,0 +1,28 @@
+{
+ "id": "dataclass-unknown",
+ "feature": "Unknown dataclass",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Nope"
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "データクラス\"Nope\"が見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1800
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

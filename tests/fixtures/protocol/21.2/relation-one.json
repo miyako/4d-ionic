@@ -1,0 +1,100 @@
+{
+ "id": "relation-one",
+ "feature": "Deferred N->1 relation",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(4)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "4",
+      "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+      "__STAMP": 1,
+      "ID": 4,
+      "firstName": "Edsger",
+      "lastName": "Dijkstra",
+      "email": "edsger@example.test",
+      "salary": 37500,
+      "birthDate": "13!4!1963",
+      "startTime": 34200000,
+      "active": false,
+      "notes": null,
+      "extra": {
+       "level": 0,
+       "tags": [
+        "t1"
+       ]
+      },
+      "photo": null,
+      "resume": null,
+      "clientRef": "seed-4",
+      "companyID": 1,
+      "managerID": 1,
+      "__GlobalStamp": 10,
+      "employer": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]",
+        "__KEY": "1"
+       }
+      },
+      "manager": {
+       "__deferred": {
+        "uri": "/rest/Employees[1]",
+        "__KEY": "1"
+       }
+      },
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[4]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[4]/payslips?$expand=payslips"
+       }
+      },
+      "employerName": "Acme",
+      "fullName": "Edsger Dijkstra"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies(1)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Companies",
+      "__DATACLASS": "Companies",
+      "__KEY": "1",
+      "__TIMESTAMP": "2026-12-27T00:41:13.859Z",
+      "__STAMP": 1,
+      "ID": 1,
+      "name": "Acme",
+      "city": "Paris",
+      "revenue": 1000000,
+      "__GlobalStamp": 1,
+      "staff": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]/staff?$expand=staff"
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

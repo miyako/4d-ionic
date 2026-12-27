@@ -1,0 +1,331 @@
+{
+  "$comment": "Test data for the local reference server only. Never reuse these credentials.",
+  "companies": [
+    {
+      "name": "Acme",
+      "city": "Paris",
+      "revenue": 1000000
+    },
+    {
+      "name": "Globex",
+      "city": "Tokyo",
+      "revenue": 2500000
+    },
+    {
+      "name": "Éclair & Söhne (日本)",
+      "city": "Zürich",
+      "revenue": 750000
+    }
+  ],
+  "employees": [
+    {
+      "clientRef": "seed-1",
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "email": "ada@example.test",
+      "salary": 30000,
+      "birthDate": "1960-01-10",
+      "active": true,
+      "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+      "extra": {
+        "level": 0,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Acme",
+      "manager": null,
+      "media": true,
+      "payslip": 2500
+    },
+    {
+      "clientRef": "seed-2",
+      "firstName": "Grace",
+      "lastName": "Hopper",
+      "email": "grace@example.test",
+      "salary": 32500,
+      "birthDate": "1961-02-11",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 1,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Globex",
+      "manager": null,
+      "media": false,
+      "payslip": 2501
+    },
+    {
+      "clientRef": "seed-3",
+      "firstName": "Alan",
+      "lastName": "Turing",
+      "email": "alan@example.test",
+      "salary": 35000,
+      "birthDate": "1962-03-12",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 2,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Éclair & Söhne (日本)",
+      "manager": null,
+      "media": false,
+      "payslip": 2502
+    },
+    {
+      "clientRef": "seed-4",
+      "firstName": "Edsger",
+      "lastName": "Dijkstra",
+      "email": "edsger@example.test",
+      "salary": 37500,
+      "birthDate": "1963-04-13",
+      "active": false,
+      "notes": "",
+      "extra": {
+        "level": 0,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Acme",
+      "manager": "seed-1",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-5",
+      "firstName": "Barbara",
+      "lastName": "Liskov",
+      "email": "barbara@example.test",
+      "salary": 40000,
+      "birthDate": "1964-05-14",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 1,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Globex",
+      "manager": "seed-2",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-6",
+      "firstName": "Donald",
+      "lastName": "Knuth",
+      "email": "donald@example.test",
+      "salary": 42500,
+      "birthDate": "1965-06-15",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 2,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Éclair & Söhne (日本)",
+      "manager": "seed-3",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-7",
+      "firstName": "Radia",
+      "lastName": "Perlman",
+      "email": "radia@example.test",
+      "salary": 45000,
+      "birthDate": "1966-07-16",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 0,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Acme",
+      "manager": "seed-1",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-8",
+      "firstName": "Ken",
+      "lastName": "Thompson",
+      "email": "ken@example.test",
+      "salary": 47500,
+      "birthDate": "1967-08-17",
+      "active": false,
+      "notes": "",
+      "extra": {
+        "level": 1,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Globex",
+      "manager": "seed-2",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-9",
+      "firstName": "Margaret",
+      "lastName": "Hamilton",
+      "email": "margaret@example.test",
+      "salary": 50000,
+      "birthDate": "1968-09-18",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 2,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Éclair & Söhne (日本)",
+      "manager": "seed-3",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-10",
+      "firstName": "Dennis",
+      "lastName": "Ritchie",
+      "email": "dennis@example.test",
+      "salary": 52500,
+      "birthDate": "1969-01-10",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 0,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Acme",
+      "manager": "seed-1",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-11",
+      "firstName": "Hedy",
+      "lastName": "Lamarr",
+      "email": "hedy@example.test",
+      "salary": 55000,
+      "birthDate": "1970-02-11",
+      "active": true,
+      "notes": "",
+      "extra": {
+        "level": 1,
+        "tags": [
+          "t0"
+        ]
+      },
+      "company": "Globex",
+      "manager": "seed-2",
+      "media": false,
+      "payslip": null
+    },
+    {
+      "clientRef": "seed-12",
+      "firstName": "Linus",
+      "lastName": "Torvalds",
+      "email": "linus@example.test",
+      "salary": 57500,
+      "birthDate": "1971-03-12",
+      "active": false,
+      "notes": "",
+      "extra": {
+        "level": 2,
+        "tags": [
+          "t1"
+        ]
+      },
+      "company": "Éclair & Söhne (日本)",
+      "manager": "seed-3",
+      "media": false,
+      "payslip": null
+    }
+  ],
+  "products": [
+    {
+      "code": "A-1",
+      "name": "りんご",
+      "price": 120
+    },
+    {
+      "code": "B 2/3",
+      "name": "みかん & 梨",
+      "price": 80
+    },
+    {
+      "code": "C(4),'5",
+      "name": "ぶどう",
+      "price": 300
+    },
+    {
+      "code": "商品-6",
+      "name": "桃",
+      "price": 250
+    },
+    {
+      "code": "D,7",
+      "name": "柿",
+      "price": 90
+    }
+  ],
+  "users": [
+    {
+      "login": "admin",
+      "email": "admin@example.test",
+      "password": "TuPzU1ZFhLHG",
+      "displayName": "Admin",
+      "role": "admin",
+      "company": null
+    },
+    {
+      "login": "staff",
+      "email": "staff@example.test",
+      "password": "TUECLuID_s7v",
+      "displayName": "Staff",
+      "role": "staff",
+      "company": "Acme"
+    },
+    {
+      "login": "other",
+      "email": "other@example.test",
+      "password": "hGTePwMbHvTX",
+      "displayName": "Other",
+      "role": "staff",
+      "company": "Globex"
+    },
+    {
+      "login": "viewer",
+      "email": "viewer@example.test",
+      "password": "qMP6q6mYU1mG",
+      "displayName": "Viewer",
+      "role": "viewer",
+      "company": "Acme"
+    },
+    {
+      "login": "lockme",
+      "email": "lockme@example.test",
+      "password": "c2wD8tlqXMWr",
+      "displayName": "Lockme",
+      "role": "staff",
+      "company": "Acme"
+    }
+  ]
+}

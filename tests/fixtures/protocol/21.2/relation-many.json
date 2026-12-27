@@ -1,0 +1,82 @@
+{
+ "id": "relation-many",
+ "feature": "Deferred 1->N relation",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies(1)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Companies",
+      "__DATACLASS": "Companies",
+      "__KEY": "1",
+      "__TIMESTAMP": "2026-12-27T00:41:13.859Z",
+      "__STAMP": 1,
+      "ID": 1,
+      "name": "Acme",
+      "city": "Paris",
+      "revenue": 1000000,
+      "__GlobalStamp": 1,
+      "staff": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]/staff?$expand=staff"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22employer.ID%20%3D%20%3A1%22&$params=%27%5B1%5D%27&$attributes=lastName"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 26,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "1",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "lastName": "Lovelace"
+       },
+       {
+        "__KEY": "4",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Dijkstra"
+       },
+       {
+        "__KEY": "7",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Perlman"
+       },
+       {
+        "__KEY": "10",
+        "__TIMESTAMP": "2026-12-27T00:41:13.861Z",
+        "__STAMP": 1,
+        "lastName": "Ritchie"
+       }
+      ],
+      "__SENT": 4
+     }
+    }
+   }
+  }
+ ]
+}

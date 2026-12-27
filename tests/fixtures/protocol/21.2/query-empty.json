@@ -1,0 +1,49 @@
+{
+ "id": "query-empty",
+ "feature": "Empty result",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%200%22"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 26,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%200%22&$top=1"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 26,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  }
+ ]
+}

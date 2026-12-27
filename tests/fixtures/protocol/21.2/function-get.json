@@ -1,0 +1,43 @@
+{
+ "id": "function-get",
+ "feature": "Function over HTTP GET",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/$catalog/ping?$params=%27%5B%22it%5Cu0027s%22%5D%27"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": "pong it's"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/$catalog/whoami"
+   },
+   "response": {
+    "status": 403,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "メソッド: \"whoami\"はHTTP GETでは使用できません。",
+        "componentSignature": "dbmg",
+        "errCode": 1829
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"], "noEmit": true, "experimentalDecorators": true, "noUnusedLocals": false, "resolveJsonModule": true,
+    "paths": {
+      "@miyako/four-d-offline/node": ["../packages/four-d-offline/src/node.ts"],
+      "@miyako/*": ["../packages/*/src/index.ts"]
+    }
+  },
+  "include": [".", "../packages/four-d-vue/test"]
+}

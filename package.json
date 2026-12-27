@@ -1,0 +1,32 @@
+{
+  "name": "4d-ionic",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "typecheck": "pnpm -r --parallel --filter './packages/*' typecheck && tsc -p tests/tsconfig.json --noEmit",
+    "lint": "eslint packages scripts tests && node scripts/check-boundaries.mjs && node scripts/reference-server.mjs sync-companion --check",
+    "test": "vitest run --project unit",
+    "test:live": "vitest run --project live",
+    "server:start": "node scripts/reference-server.mjs start",
+    "server:stop": "node scripts/reference-server.mjs stop",
+    "docs:api": "typedoc",
+    "build:examples": "pnpm -r --filter './examples/*' build",
+    "test:ios": "node tests/native-ios/run.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
+    "tsup": "^9.0.0",
+    "typedoc": "^0.28.20",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

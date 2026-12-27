@@ -1,0 +1,189 @@
+{
+ "id": "query-params",
+ "feature": "$params with quotes, backslash, Unicode and arrays",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "lastName": "O'Neil \"x\" \\ 日本語 & +%20#?",
+      "clientRef": "fixture-params"
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "13",
+      "__STAMP": 1,
+      "uri": "/rest/Employees[13]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 13,
+      "lastName": "O'Neil \"x\" \\ 日本語 & +%20#?",
+      "clientRef": "fixture-params",
+      "__GlobalStamp": 24,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[13]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[13]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "null O'Neil \"x\" \\ 日本語 & +%20#?"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22lastName%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22O%5Cu0027Neil%20%5C%22x%5C%22%20%5C%5C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%26%20%2B%2520%23%3F%22%5D%27"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 25,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "13",
+        "__TIMESTAMP": "2026-12-27T00:41:14.337Z",
+        "__STAMP": 1,
+        "ID": 13,
+        "firstName": null,
+        "lastName": "O'Neil \"x\" \\ 日本語 & +%20#?",
+        "email": null,
+        "salary": null,
+        "birthDate": null,
+        "startTime": null,
+        "active": null,
+        "notes": null,
+        "extra": null,
+        "photo": null,
+        "resume": null,
+        "clientRef": "fixture-params",
+        "companyID": null,
+        "managerID": null,
+        "__GlobalStamp": 24,
+        "employer": null,
+        "manager": null,
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[13]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[13]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": null,
+        "fullName": "null O'Neil \"x\" \\ 日本語 & +%20#?"
+       }
+      ],
+      "__SENT": 1
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20in%20%3A1%22&$params=%27%5B%5B1%2C2%2C3%5D%5D%27&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 25,
+      "__COUNT": 3,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22birthDate%20%3D%20%3A1%22&$params=%27%5B%221960-01-10%22%5D%27&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 25,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(13)?$attributes=ID"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "13",
+      "__TIMESTAMP": "2026-12-27T00:41:14.337Z",
+      "__STAMP": 1,
+      "ID": 13
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(13)?$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

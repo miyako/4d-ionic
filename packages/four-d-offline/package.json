@@ -1,0 +1,35 @@
+{
+  "name": "@miyako/four-d-offline",
+  "version": "0.1.0",
+  "description": "Offline mirror, durable outbox and synchronization for @miyako/four-d",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@miyako/four-d": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}

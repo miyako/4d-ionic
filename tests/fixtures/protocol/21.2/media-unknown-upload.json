@@ -1,0 +1,41 @@
+{
+ "id": "media-unknown-upload",
+ "feature": "Unknown upload ID",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "lastName": "Bogus",
+      "clientRef": "fixture-bogus",
+      "photo": {
+       "ID": "0000"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 400,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__KEY": "17",
+      "__STAMP": 0,
+      "uri": "/rest/Employees[17]",
+      "__ERROR": [
+       {
+        "message": "属性:photo に対してピクチャー参照:0000 が見つかりませんでした。",
+        "componentSignature": "dbmg",
+        "errCode": 1825
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

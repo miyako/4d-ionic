@@ -1,0 +1,158 @@
+{
+ "id": "entity-set-release-documented-path",
+ "feature": "Documented release path with a dataclass name",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/06F37271BA694CE6ADE2783B4E4CCD42",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "06F37271BA694CE6ADE2783B4E4CCD42"
+     ]
+    }
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "エンティティセット\"$release\"が見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1802
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/06F37271BA694CE6ADE2783B4E4CCD42?$skip=0&$top=1"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 12,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "1",
+        "__TIMESTAMP": "2026-12-27T00:41:13.860Z",
+        "__STAMP": 1,
+        "ID": 1,
+        "firstName": "Ada",
+        "lastName": "Lovelace",
+        "email": "ada@example.test",
+        "salary": 30000,
+        "birthDate": "10!1!1960",
+        "startTime": 34200000,
+        "active": true,
+        "notes": "Quote \" backslash \\ apostrophe ' 日本語",
+        "extra": {
+         "level": 0,
+         "tags": [
+          "t0"
+         ]
+        },
+        "photo": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/photo?$imageformat=best&$version=1&$expand=photo",
+          "image": true
+         }
+        },
+        "resume": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/resume?$binary=true&$version=1&$expand=resume"
+         }
+        },
+        "clientRef": "seed-1",
+        "companyID": 1,
+        "managerID": null,
+        "__GlobalStamp": 4,
+        "employer": {
+         "__deferred": {
+          "uri": "/rest/Companies[1]",
+          "__KEY": "1"
+         }
+        },
+        "manager": null,
+        "directReports": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/directReports?$expand=directReports"
+         }
+        },
+        "payslips": {
+         "__deferred": {
+          "uri": "/rest/Employees[1]/payslips?$expand=payslips"
+         }
+        },
+        "employerName": "Acme",
+        "fullName": "Ada Lovelace"
+       }
+      ],
+      "__SENT": 1
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "06F37271BA694CE6ADE2783B4E4CCD42"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

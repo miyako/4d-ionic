@@ -1,0 +1,40 @@
+{
+  "name": "example-ionic-react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^9.0.0",
+    "@capacitor-community/sqlite": "^9.0.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/network": "^9.0.3",
+    "@ionic/react": "^9.1.2",
+    "@ionic/react-router": "^9.1.2",
+    "@miyako/four-d": "workspace:^",
+    "@miyako/four-d-capacitor": "workspace:^",
+    "@miyako/four-d-ionic": "workspace:^",
+    "@miyako/four-d-offline": "workspace:^",
+    "@miyako/four-d-react": "workspace:^",
+    "ionicons": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6"
+  }
+}

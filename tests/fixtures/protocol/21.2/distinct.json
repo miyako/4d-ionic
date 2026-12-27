@@ -1,0 +1,24 @@
+{
+ "id": "distinct",
+ "feature": "$distinct",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/companyID?$distinct=true"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  }
+ ]
+}

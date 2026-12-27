@@ -1,0 +1,31 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [lint, typecheck, test, examples, docs]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # Packages resolve each other through their build output.
+      - run: pnpm build
+      - run: pnpm lint
+        if: matrix.task == 'lint'
+      - run: pnpm typecheck
+        if: matrix.task == 'typecheck'
+      - run: pnpm test
+        if: matrix.task == 'test'
+      - run: pnpm build:examples
+        if: matrix.task == 'examples'
+      - run: pnpm docs:api
+        if: matrix.task == 'docs'
+# The live suites need a licensed 4D Server and run on a developer's machine: pnpm test:live

@@ -1,0 +1,28 @@
+{
+ "id": "compute-empty",
+ "feature": "$compute without matches",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/salary?$filter=%22companyID%20%3D%2099%22&$compute=%24all"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "salary": {
+       "count": 0,
+       "average": null,
+       "sum": 0,
+       "min": null,
+       "max": null
+      }
+     }
+    }
+   }
+  }
+ ]
+}

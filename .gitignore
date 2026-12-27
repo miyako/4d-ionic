@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+docs/api/reference/
+.angular/
+.DS_Store
+# 4D
+server/reference/Data/
+server/reference/Data.previous/
+server/reference/Logs/
+server/reference/Project/DerivedData/
+server/reference/Settings/
+server/reference/Libraries/
+userPreferences.*/
+# native builds
+examples/*/ios/App/build/
+examples/*/ios/DerivedData/
+examples/*/ios/App/App/public/
+www/
+tests/.generated-*/

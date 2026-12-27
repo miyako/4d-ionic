@@ -1,0 +1,32 @@
+{
+ "id": "function-datastore",
+ "feature": "Datastore function",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$catalog/getDashboardStatistics",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      2026
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": {
+       "year": 2026,
+       "employees": 12,
+       "companies": 3
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "id": "entity-set-combine",
+ "feature": "$logicOperator",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%205%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/EDC6F5334A1548BA931E04E3FD98F271",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22ID%20%3C%203%22&$top=0&$method=entityset"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/ECF2FDBBE19745BE8580C43C0EA45328",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 2,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/EDC6F5334A1548BA931E04E3FD98F271?$logicOperator=AND&$otherCollection=ECF2FDBBE19745BE8580C43C0EA45328&$method=entityset&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/49D2EE247DAD4BDDA1942AC399B0C8A0",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 2,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "49D2EE247DAD4BDDA1942AC399B0C8A0"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/EDC6F5334A1548BA931E04E3FD98F271?$logicOperator=OR&$otherCollection=ECF2FDBBE19745BE8580C43C0EA45328&$method=entityset&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/1C1C6F8F8155455FBAC60CFAF04C7076",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 4,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "1C1C6F8F8155455FBAC60CFAF04C7076"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/$entityset/EDC6F5334A1548BA931E04E3FD98F271?$logicOperator=EXCEPT&$otherCollection=ECF2FDBBE19745BE8580C43C0EA45328&$method=entityset&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ENTITYSET": "/rest/Employees/$entityset/886B2C6EAB4746D39877CCE5F986A4EA",
+      "__DATACLASS": "Employees",
+      "__entityModel": "Employees",
+      "__GlobalStamp": 37,
+      "__COUNT": 2,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "886B2C6EAB4746D39877CCE5F986A4EA"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "ECF2FDBBE19745BE8580C43C0EA45328"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$entityset/$release",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      "EDC6F5334A1548BA931E04E3FD98F271"
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

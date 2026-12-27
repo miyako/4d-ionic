@@ -1,0 +1,295 @@
+{
+ "id": "unicode-keys",
+ "feature": "Unicode dataclass and reserved characters in keys",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81(A-1)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "商品",
+      "__DATACLASS": "商品",
+      "__KEY": "A-1",
+      "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+      "__STAMP": 1,
+      "コード": "A-1",
+      "名称": "りんご",
+      "価格": 120,
+      "__GlobalStamp": 19
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81(B%202%2F3)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "商品",
+      "__DATACLASS": "商品",
+      "__KEY": "B 2/3",
+      "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+      "__STAMP": 1,
+      "コード": "B 2/3",
+      "名称": "みかん & 梨",
+      "価格": 80,
+      "__GlobalStamp": 20
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22C%284%29%2C%5Cu00275%22%5D%27&$top=1"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 37,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "C(4),'5",
+        "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+        "__STAMP": 1,
+        "コード": "C(4),'5",
+        "名称": "ぶどう",
+        "価格": 300,
+        "__GlobalStamp": 21
+       }
+      ],
+      "__SENT": 1
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81(%E5%95%86%E5%93%81-6)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "商品",
+      "__DATACLASS": "商品",
+      "__KEY": "商品-6",
+      "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+      "__STAMP": 1,
+      "コード": "商品-6",
+      "名称": "桃",
+      "価格": 250,
+      "__GlobalStamp": 22
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22D%2C7%22%5D%27&$top=1"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 37,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "D,7",
+        "__TIMESTAMP": "2026-12-27T00:41:13.862Z",
+        "__STAMP": 1,
+        "コード": "D,7",
+        "名称": "柿",
+        "価格": 90,
+        "__GlobalStamp": 23
+       }
+      ],
+      "__SENT": 1
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/%E5%95%86%E5%93%81?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "コード": "x),y",
+      "名称": "n",
+      "価格": 1
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "x),y",
+      "__STAMP": 1,
+      "uri": "/rest/商品[x\\u0029\\u002Cy]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "コード": "x),y",
+      "名称": "n",
+      "価格": 1,
+      "__GlobalStamp": 37
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/%E5%95%86%E5%93%81?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "__KEY": "x),y",
+      "__STAMP": 1,
+      "価格": 2
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "x),y",
+      "__STAMP": 2,
+      "uri": "/rest/商品[x\\u0029\\u002Cy]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "コード": "x),y",
+      "名称": "n",
+      "価格": 2,
+      "__GlobalStamp": 38
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22x%29%2Cy%22%5D%27&$top=1&$attributes=%E3%82%B3%E3%83%BC%E3%83%89"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 39,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [
+       {
+        "__KEY": "x),y",
+        "__TIMESTAMP": "2026-12-27T00:41:14.487Z",
+        "__STAMP": 2,
+        "コード": "x),y"
+       }
+      ],
+      "__SENT": 1
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22x%29%2Cy%22%5D%27&$top=0"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 39,
+      "__COUNT": 1,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22x%29%2Cy%22%5D%27&$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 40,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/%E5%95%86%E5%93%81?$filter=%22%E3%82%B3%E3%83%BC%E3%83%89%20%3D%3D%3D%20%3A1%22&$params=%27%5B%22x%29%2Cy%22%5D%27&$top=1"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__DATACLASS": "商品",
+      "__entityModel": "商品",
+      "__GlobalStamp": 40,
+      "__COUNT": 0,
+      "__FIRST": 0,
+      "__ENTITIES": [],
+      "__SENT": 0
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "as-array",
+ "feature": "$asArray",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies?$top=1&$attributes=ID%2Cname&$asArray=true"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": [
+      {
+       "__KEY": 1,
+       "__STAMP": 1,
+       "ID": 1,
+       "name": "Acme",
+       "city": "Paris",
+       "revenue": 1000000,
+       "__GlobalStamp": 1
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

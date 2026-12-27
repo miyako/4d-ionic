@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">4D Vanilla</string>
+    <string name="title_activity_main">4D Vanilla</string>
+    <string name="package_name">com.example.fourd.vanilla</string>
+    <string name="custom_url_scheme">com.example.fourd.vanilla</string>
+</resources>

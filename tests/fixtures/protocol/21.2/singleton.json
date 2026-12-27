@@ -1,0 +1,56 @@
+{
+ "id": "singleton",
+ "feature": "Singleton function",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$singleton/Billing/issueInvoice",
+    "contentType": "application/json",
+    "body": {
+     "json": [
+      7
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "result": {
+       "invoice": "INV-7",
+       "issued": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/$singleton/Nope/x",
+    "contentType": "application/json",
+    "body": {
+     "json": []
+    }
+   },
+   "response": {
+    "status": 500,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "\"Nope\"というシングルトンが見つかりません",
+        "componentSignature": "dbmg",
+        "errCode": 1654
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

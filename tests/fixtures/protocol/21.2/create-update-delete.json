@@ -1,0 +1,204 @@
+{
+ "id": "create-update-delete",
+ "feature": "$method=update and $method=delete",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Companies(1)"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Companies",
+      "__DATACLASS": "Companies",
+      "__KEY": "1",
+      "__TIMESTAMP": "2026-12-27T00:41:13.859Z",
+      "__STAMP": 1,
+      "ID": 1,
+      "name": "Acme",
+      "city": "Paris",
+      "revenue": 1000000,
+      "__GlobalStamp": 1,
+      "staff": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]/staff?$expand=staff"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "firstName": "Fix",
+      "lastName": "Ture",
+      "clientRef": "fixture-crud",
+      "birthDate": "2001-02-03",
+      "salary": 10,
+      "employer": {
+       "__KEY": "1"
+      }
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "14",
+      "__STAMP": 3,
+      "uri": "/rest/Employees[14]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 14,
+      "firstName": "Fix",
+      "lastName": "Ture",
+      "salary": 10,
+      "birthDate": "!!2001-02-03!!",
+      "clientRef": "fixture-crud",
+      "companyID": 1,
+      "__GlobalStamp": 26,
+      "employer": {
+       "__deferred": {
+        "uri": "/rest/Companies[1]",
+        "__KEY": "1"
+       }
+      },
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[14]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[14]/payslips?$expand=payslips"
+       }
+      },
+      "employerName": "Acme",
+      "fullName": "Fix Ture"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees?$method=update",
+    "contentType": "application/json",
+    "body": {
+     "json": {
+      "__KEY": "14",
+      "__STAMP": 3,
+      "salary": null,
+      "employer": null
+     }
+    }
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__STATUS": {
+       "success": true
+      },
+      "__KEY": "14",
+      "__STAMP": 4,
+      "uri": "/rest/Employees[14]",
+      "__TIMESTAMP": "!!2026-12-27!!",
+      "ID": 14,
+      "firstName": "Fix",
+      "lastName": "Ture",
+      "birthDate": "!!2001-02-03!!",
+      "clientRef": "fixture-crud",
+      "__GlobalStamp": 27,
+      "directReports": {
+       "__deferred": {
+        "uri": "/rest/Employees[14]/directReports?$expand=directReports"
+       }
+      },
+      "payslips": {
+       "__deferred": {
+        "uri": "/rest/Employees[14]/payslips?$expand=payslips"
+       }
+      },
+      "fullName": "Fix Ture"
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees(14)?$attributes=ID"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__entityModel": "Employees",
+      "__DATACLASS": "Employees",
+      "__KEY": "14",
+      "__TIMESTAMP": "2026-12-27T00:41:14.377Z",
+      "__STAMP": 4,
+      "ID": 14
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(14)?$method=delete"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "ok": true,
+      "__WEBFORM": {
+       "__PRIVILEGES": {
+        "stamp": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "/rest/Employees(14)?$method=delete"
+   },
+   "response": {
+    "status": 404,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "キー\"14\"を持つエンティティがデータクラス\"Employees\"内に見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1542
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

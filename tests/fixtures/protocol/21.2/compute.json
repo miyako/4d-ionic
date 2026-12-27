@@ -1,0 +1,49 @@
+{
+ "id": "compute",
+ "feature": "$compute",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/salary?$filter=%22companyID%20%3D%202%22&$compute=%24all"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "salary": {
+       "count": 4,
+       "sum": 175000,
+       "average": 43750,
+       "min": 32500,
+       "max": 55000
+      }
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees/salary?$filter=%22companyID%20%3D%202%22&$compute=%24all"
+   },
+   "response": {
+    "status": 200,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "salary": {
+       "count": 4,
+       "sum": 175000,
+       "average": 43750,
+       "min": 32500,
+       "max": 55000
+      }
+     }
+    }
+   }
+  }
+ ]
+}

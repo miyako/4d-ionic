@@ -1,0 +1,28 @@
+{
+ "id": "query-invalid",
+ "feature": "Unknown attribute in a filter",
+ "server": "4D Server 21.2 (100711)",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "/rest/Employees?$filter=%22nope%20%3D%201%22"
+   },
+   "response": {
+    "status": 500,
+    "contentType": "application/json; charset=UTF-8",
+    "body": {
+     "json": {
+      "__ERROR": [
+       {
+        "message": "データクラス\"Employees\"内に属性\"nope\"が見つかりません。",
+        "componentSignature": "dbmg",
+        "errCode": 1500
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}
